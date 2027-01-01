@@ -1,11 +1,12 @@
 /* SpeakEase service worker: keeps the app shell available offline.
    Change VERSION when you add, rename or remove files. */
-const VERSION = 'speakease-v1';
+const VERSION = 'speakease-v2';
 
 const SHELL = [
   './',
   './index.html',
   './style.css',
+  './levels.js',
   './app.js',
   './manifest.json',
   './icon.svg',
