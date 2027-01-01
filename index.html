@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SpeakEase</title>
+  <meta name="description" content="A calm, friendly place to practise spoken English.">
+
+  <!-- The page may only talk to itself and to the Gemini API, which protects the saved key. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- iPhone Home Screen app -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SpeakEase">
+  <meta name="theme-color" content="#4a1942">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Shared line icons -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3c-.8 1 .8 2 0 3M12.5 3c-.8 1 .8 2 0 3"/></symbol>
+    <symbol id="i-health" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5"/><path d="M12 17s-3-1.7-3-3.7a1.5 1.5 0 0 1 3-.3 1.5 1.5 0 0 1 3 .3c0 2-3 3.7-3 3.7z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12.5H4z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.5 7.5 12l7.5 7.5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6M10 21h4M9 17.5c0-2-3-3.3-3-7.2a6 6 0 0 1 12 0c0 3.9-3 5.2-3 7.2"/></symbol>
+    <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12.5" rx="2.5"/><path d="M6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14.5h8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4.5M5.5 11 12 4.5l6.5 6.5"/></symbol>
+  </svg>
+
+  <div id="app" class="app">
+
+    <!-- ============ Home ============ -->
+    <section id="home" class="view" aria-labelledby="home-title">
+      <header class="bar bar-home">
+        <div>
+          <p class="brand">SpeakEase</p>
+          <h1 id="home-title" tabindex="-1">What shall we talk about?</h1>
+        </div>
+        <button class="bar-btn" id="open-settings" type="button" aria-label="Settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>
+        </button>
+      </header>
+      <main class="scroll">
+        <div class="install" id="install" hidden>
+          <p><strong>Put SpeakEase on the Home Screen</strong></p>
+          <p>In Safari, tap the Share button (it may be behind the ••• button), then choose “Add to Home Screen”. Open SpeakEase from its new icon and add the key there.</p>
+          <button class="btn btn-quiet" id="install-close" type="button">OK, hide this</button>
+        </div>
+        <ul class="scenarios" id="scenarios"></ul>
+        <p class="calm">There are no wrong answers here. Take all the time you need.</p>
+      </main>
+    </section>
+
+    <!-- ============ Conversation ============ -->
+    <section id="chat" class="view" aria-labelledby="chat-title" hidden>
+      <header class="bar">
+        <button class="bar-btn" id="back" type="button" aria-label="Back to all topics">
+          <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>
+        </button>
+        <h1 id="chat-title" tabindex="-1"></h1>
+        <button class="bar-btn bar-text" id="restart" type="button">Start again</button>
+      </header>
+
+      <main class="scroll" id="chat-scroll">
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversation"></div>
+      </main>
+
+      <footer class="dock">
+        <div class="hints" id="hints" hidden>
+          <p class="hints-title">You could say</p>
+          <ul id="hint-list"></ul>
+        </div>
+
+        <div class="composer" id="composer" hidden>
+          <label for="draft" id="draft-label">Is this right? You can change it.</label>
+          <textarea id="draft" rows="2" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" placeholder="Type your answer here"></textarea>
+          <div class="row">
+            <button class="btn btn-quiet" id="again" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>Say it again
+            </button>
+            <button class="btn btn-main" id="send" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Send
+            </button>
+          </div>
+        </div>
+
+        <div class="talk" id="talk">
+          <p class="live" id="live" hidden></p>
+          <p class="status" id="status" role="status">Tap the button to speak</p>
+          <div class="controls">
+            <button class="side" id="hint" type="button" aria-expanded="false" aria-controls="hints">
+              <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg>Need a Hint?
+            </button>
+            <button class="mic" id="mic" type="button" aria-label="Tap to speak">
+              <svg class="icon" aria-hidden="true"><use id="mic-icon" href="#i-mic"/></svg>
+            </button>
+            <button class="side" id="type" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-keys"/></svg>Type instead
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ============ Settings ============ -->
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form id="settings-form" novalidate>
+      <h2 id="settings-title" tabindex="-1" autofocus>Settings</h2>
+
+      <div class="field">
+        <label for="key">Google Gemini API key</label>
+        <p class="help" id="key-help">Needed once. It is saved only on this phone.
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Get a key from Google AI Studio</a></p>
+        <input id="key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the key here" aria-describedby="key-help key-error">
+        <label class="check"><input type="checkbox" id="key-show"> Show the key</label>
+        <p class="error-text" id="key-error" role="alert" hidden></p>
+      </div>
+
+      <fieldset>
+        <legend>Voice speed</legend>
+        <div class="choices">
+          <label><input type="radio" name="rate" value="1"><span>Normal<small>1.0x</small></span></label>
+          <label><input type="radio" name="rate" value="0.75"><span>Slow<small>0.75x</small></span></label>
+        </div>
+        <button class="btn btn-quiet" id="test-voice" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>Hear the voice
+        </button>
+        <p class="help">No sound? Turn the volume up and switch off Silent Mode.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Level</legend>
+        <div class="choices">
+          <label><input type="radio" name="level" value="beginner"><span>Beginner<small>Short, easy words</small></span></label>
+          <label><input type="radio" name="level" value="intermediate"><span>Intermediate<small>Everyday English</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Listening</legend>
+        <div class="choices choices-3">
+          <label><input type="radio" name="listen" value="auto"><span>Automatic</span></label>
+          <label><input type="radio" name="listen" value="live"><span>Live words</span></label>
+          <label><input type="radio" name="listen" value="record"><span>Record</span></label>
+        </div>
+        <p class="help">Automatic shows words as you speak. If this iPhone stops hearing, it records your voice and Gemini writes it down.</p>
+      </fieldset>
+
+      <div class="row">
+        <button class="btn btn-quiet" id="settings-cancel" type="button">Close</button>
+        <button class="btn btn-main" id="settings-save" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>SpeakEase needs JavaScript to run.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>
